@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "red_audit"
+version = "1.0.0"
+description = "Red Team network exploitation and data exfiltration implant."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = {text = "Apache-2.0"}
+authors = [
+    { name = "Mike D", email = "m.dessaint@iescomm.com" }
+]
+keywords = ["red-team", "implant", "vulnerability-scanner", "raspberry-pi", "exfiltration"]
+
+dependencies = [
+    # --- Core Offensive Engine ---
+    "scapy>=2.5.0",             # Ghost Mode passive sniffing, SYN scans, VLAN hopping
+    "requests>=2.31.0",         # Real-time C2 webhook alerting & egress testing
+    "impacket>=0.13.0",         # Deep SMB share enumeration, PtH, and file exfiltration
+    "pysmb>=1.2.9",             # SMBConnection for surgical file exfiltration
+    "ldap3>=2.9.1",             # Active Directory enumeration (Kerberoasting/AS-REP)
+    "python-nmap>=0.7.1",       # Wrapper for paced NSE vulnerability scanning
+    "bloodhound>=1.7.2",        # AD privilege graph mapping
+    "netifaces-plus>=0.12.0",   # Hardware-agnostic interface detection (Lenovo/Pi 5)
+
+    # --- Data Mining & Analysis ---
+    "pandas>=2.0.0",            # Fast /16 subnet aggregation & CSV mining in RAM
+    "numpy>=1.24.0",
+
+    # --- Reporting & AI ---
+    "rich>=13.0.0",             # Colorized CLI output
+    "ollama>=0.1.7",            # Lightweight offline LLM client for Executive Summaries
+    "markdown>=3.4.0",          # Parses AI output into the HTML report
+
+    # --- Hardware Interface (Pi 5 LCD) ---
+    "spidev>=3.6; platform_machine == 'aarch64'",    # SPI communication for ST7789 display
+    "gpiozero>=2.0; platform_machine == 'aarch64'",  # Hardware joystick and button inputs
+    "rpi-lgpio>=0.6; platform_machine == 'aarch64'", # lgpio backend for gpiozero on Pi 5
+    "Pillow>=10.0.0; platform_machine == 'aarch64'", # Graphics rendering for LCD menus
+]
+
+[project.urls]
+Repository = "https://github.com/your-org/red_audit"
+Documentation = "https://github.com/your-org/red_audit/blob/main/README.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.9.0",
+    "mypy>=1.0.0",
+    "types-Markdown>=3.10",
+    "types-requests>=2.32",
+]
+
+[project.scripts]
+# Creates the global 'red-audit' CLI command in the virtual environment
+red-audit = "red_audit.main:main"
+# Binds the LCD menu interface to a global command for systemd / setup.sh
+red-menu = "red_audit.menu:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/red_audit"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes (undefined names, unused imports)
+    "W",    # pycodestyle warnings
+    "I",    # isort (import ordering)
+    "UP",   # pyupgrade (modernize syntax for target Python version)
+    "B",    # flake8-bugbear (likely bugs and design problems)
+    "C4",   # flake8-comprehensions (cleaner list/dict/set comprehensions)
+    "SIM",  # flake8-simplify (simplifiable code patterns)
+]
+ignore = [
+    "E501",  # Line too long — handled by the line-length setting above
+]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true   # Matches the --ignore-missing-imports flag in AuditEngine
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+addopts = "-v --tb=short"
+testpaths = ["tests"]
