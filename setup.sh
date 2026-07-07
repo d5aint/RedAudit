@@ -10,8 +10,8 @@ set -euo pipefail
 # running this script. The defaults below are validated Ollama tags.
 # ==============================================================================
 OLLAMA_PASSIVE_MODEL="phi:latest"
-OLLAMA_TACTICAL_MODEL="xploiter/pentester:v2"               # Fast per-module tactical summaries
-OLLAMA_STRATEGIC_MODEL="xploiter/pentester:latest"          # Full engagement Executive Summary
+#OLLAMA_TACTICAL_MODEL="xploiter/pentester:v2"               # Fast per-module tactical summaries
+#OLLAMA_STRATEGIC_MODEL="xploiter/pentester:latest"          # Full engagement Executive Summary
 OLLAMA_AUDIT_MODEL="hf.co/BugTraceAI/BugTraceAI-CORE-Pro"   # Used by scripts/ai_code_auditor.py
 
 NUCLEI_VERSION="3.3.8"
@@ -164,11 +164,11 @@ fi
 echo "[*] Pulling passive model: $OLLAMA_PASSIVE_MODEL..."
 ollama pull "$OLLAMA_PASSIVE_MODEL"
 
-echo "[*] Pulling tactical model: $OLLAMA_TACTICAL_MODEL..."
-ollama pull "$OLLAMA_TACTICAL_MODEL"
+#echo "[*] Pulling tactical model: $OLLAMA_TACTICAL_MODEL..."
+#ollama pull "$OLLAMA_TACTICAL_MODEL"
 
-echo "[*] Pulling strategic  model: $OLLAMA_STRATEGIC_MODEL..."
-ollama pull "$OLLAMA_STRATEGIC_MODEL"
+#echo "[*] Pulling strategic  model: $OLLAMA_STRATEGIC_MODEL..."
+#ollama pull "$OLLAMA_STRATEGIC_MODEL"
 
 echo "[*] Pulling code audit model: $OLLAMA_AUDIT_MODEL..."
 ollama pull "$OLLAMA_AUDIT_MODEL"
